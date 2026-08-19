@@ -9,6 +9,7 @@ export const posts = pgTable('posts', {
   slug: varchar('slug', { length: 255 }).notNull().unique(),
   description: text('description').notNull(),
   url: text('url').notNull(),
+  sourceUrl: text('source_url'),
   author: varchar('author', { length: 150 }).notNull(),
   language: varchar('language', { length: 10 }).notNull().default('es'),
   status: postStatusEnum('status').default('active').notNull(),

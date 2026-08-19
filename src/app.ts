@@ -9,6 +9,7 @@ import { taxonomyRoutes } from './modules/taxonomy/taxonomy.routes.js';
 import { postsRoutes } from './modules/posts/posts.routes.js';
 import { postsAdminRoutes } from './modules/posts/posts.admin.routes.js';
 import { metadataRoutes } from './modules/metadata/metadata.routes.js';
+import { aiRoutes } from './modules/ai/ai.routes.js';
 import { HttpError } from './shared/errors/http-error.js';
 
 const fastify = Fastify({
@@ -38,6 +39,7 @@ await fastify.register(async (api) => {
   await api.register(postsRoutes);
   await api.register(postsAdminRoutes);
   await api.register(metadataRoutes);
+  await api.register(aiRoutes);
 }, { prefix: '/api/v1' });
 
 // Manejador global de errores

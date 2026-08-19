@@ -4,6 +4,7 @@ export const createPostSchema = z.object({
   title: z.string().min(3, 'El título debe tener al menos 3 caracteres'),
   description: z.string().min(5, 'La descripción debe tener al menos 5 caracteres'),
   url: z.string().url('Debe proporcionar una URL válida del proyecto'),
+  sourceUrl: z.string().url('Debe proporcionar una URL válida de la fuente').optional().nullable().or(z.literal('')),
   author: z.string().min(2, 'Debe especificar el autor u origen'),
   language: z.string().default('es'),
   imageOption: z.enum(['custom', 'generic', 'none']).default('none'),
